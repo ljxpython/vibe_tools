@@ -1,0 +1,64 @@
+# ============================================================================
+# Vibe Env Kit 部署配置文件
+# ============================================================================
+# 此文件包含一键部署脚本的配置选项
+# 复制此文件为 .deploy.config 并根据需要修改
+# ============================================================================
+
+# PyPI 配置
+[PyPI]
+# PyPI 用户名（通常是 __token__）
+username = __token__
+
+# API 令牌（建议使用环境变量 TWINE_PASSWORD 而不是在此硬编码）
+# token = your-pypi-token-here
+
+# 发布选项
+[Release]
+# 是否自动确认（避免交互式提示）
+auto_confirm = false
+
+# 是否跳过测试
+skip_tests = false
+
+# 是否在发布前创建Git标签
+create_tag = true
+
+# Git标签前缀
+tag_prefix = v
+
+# 构建选项
+[Build]
+# 构建工具（hatchling 或 setuptools）
+builder = hatchling
+
+# 是否清理构建文件
+clean_before_build = true
+
+# 验证选项
+[Verify]
+# 是否验证包可安装性
+verify_installable = true
+
+# 是否验证uvx可运行性
+verify_uvx = true
+
+# PyPI索引更新等待时间（秒）
+pypi_wait_time = 60
+
+# 通知选项
+[Notifications]
+# 发布后是否发送通知
+enable_notifications = false
+
+# 通知方式（可选：email, slack, none）
+notification_method = email
+
+# 邮件配置（如果notification_method = email）
+[Email]
+to = your-email@example.com
+subject = Vibe Env Kit 发布成功
+
+# Slack配置（如果notification_method = slack）
+[Slack]
+webhook_url = https://hooks.slack.com/services/YOUR/WEBHOOK/URL
